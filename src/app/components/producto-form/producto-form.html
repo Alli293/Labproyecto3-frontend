@@ -1,0 +1,41 @@
+<div class="row justify-content-center mt-4">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">
+        <h4>{{ esEdicion ? 'Editar Producto' : 'Nuevo Producto' }}</h4>
+      </div>
+      <div class="card-body">
+        <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+        <div class="mb-3">
+          <label class="form-label">Nombre</label>
+          <input type="text" class="form-control" [(ngModel)]="producto.nombre" placeholder="Nombre del producto">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Descripción</label>
+          <textarea class="form-control" [(ngModel)]="producto.descripcion" rows="3" placeholder="Descripción del producto"></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Precio</label>
+          <input type="number" class="form-control" [(ngModel)]="producto.precio" placeholder="0.00">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Cantidad en Stock</label>
+          <input type="number" class="form-control" [(ngModel)]="producto.cantidadEnStock" placeholder="0">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Categoría</label>
+          <select class="form-select" [(ngModel)]="producto.categoriaId">
+            <option value="0" disabled>Seleccioná una categoría</option>
+            <option *ngFor="let cat of categorias" [value]="cat.id">{{ cat.nombre }}</option>
+          </select>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary" (click)="guardar()">
+            {{ esEdicion ? 'Actualizar' : 'Crear' }}
+          </button>
+          <a routerLink="/productos" class="btn btn-secondary">Cancelar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

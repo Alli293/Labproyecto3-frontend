@@ -1,0 +1,18 @@
+@if (authService.isLoggedIn()) {
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">Proyecto 3</a>
+      <div class="navbar-nav me-auto">
+        <a class="nav-link" routerLink="/categorias">Categorías</a>
+        <a class="nav-link" routerLink="/productos">Productos</a>
+        @if (authService.isAdmin()) {
+          <a class="nav-link" routerLink="/usuarios">Usuarios</a>
+        }
+      </div>
+      <div class="navbar-nav">
+        <span class="nav-link text-light">{{ authService.getUser()?.email }}</span>
+        <button class="btn btn-outline-light btn-sm" (click)="logout()">Cerrar sesión</button>
+      </div>
+    </div>
+  </nav>
+}

@@ -1,0 +1,29 @@
+<div class="row justify-content-center mt-5">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header text-center">
+        <h4>Iniciar Sesión</h4>
+      </div>
+      <div class="card-body p-4">
+        @if (error()) {
+          <div class="alert alert-danger">{{ error() }}</div>
+        }
+        <div class="mb-3">
+          <label class="form-label fw-bold">Email</label>
+          <input type="email" class="form-control" [value]="email()"
+                 (input)="email.set($any($event.target).value)"
+                 placeholder="correo@ejemplo.com">
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">Contraseña</label>
+          <input type="password" class="form-control" [value]="password()"
+                 (input)="password.set($any($event.target).value)"
+                 placeholder="••••••••">
+        </div>
+        <button class="btn btn-primary w-100 py-2" (click)="login()">Ingresar</button>
+        <hr>
+        <p class="text-center mb-0">¿No tenés cuenta? <a routerLink="/register">Registrate</a></p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Productos</h2>
+    @if (authService.isAdmin()) {
+      <a routerLink="/productos/nuevo" class="btn btn-primary">
+        + Nuevo Producto
+      </a>
+    }
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Categoría</th>
+        @if (authService.isAdmin()) {
+          <th>Acciones</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (producto of productos(); track producto.id) {
+        <tr>
+          <td>{{ producto.id }}</td>
+          <td>{{ producto.nombre }}</td>
+          <td>{{ producto.descripcion }}</td>
+          <td>{{ producto.precio | currency }}</td>
+          <td>{{ producto.cantidadEnStock }}</td>
+          <td>{{ producto.categoriaId }}</td>
+          @if (authService.isAdmin()) {
+            <td>
+              <a [routerLink]="['/productos/editar', producto.id]" class="btn btn-warning btn-sm me-2">
+                Editar
+              </a>
+              <button class="btn btn-danger btn-sm" (click)="eliminar(producto.id!)">
+                Eliminar
+              </button>
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (productos().length === 0) {
+    <p class="text-muted">No hay productos registrados.</p>
+  }
+</div>
